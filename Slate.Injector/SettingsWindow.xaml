@@ -1,0 +1,180 @@
+<Window x:Class="Slate.InjectorApp.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Carbon Settings"
+        Width="370" Height="455"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary Source="Theme.xaml"/>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" CornerRadius="10" GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Background="{StaticResource BgBrush}">
+        <Grid Margin="14,10,14,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Title Bar -->
+            <Grid Grid.Row="0">
+                <TextBlock Text="Carbon Settings" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                <Button Content="✕" Style="{StaticResource CaptionButton}" HorizontalAlignment="Right"
+                        WindowChrome.IsHitTestVisibleInChrome="True" Click="OnCancelClick"/>
+            </Grid>
+
+            <!-- Tab Bar -->
+            <Grid Grid.Row="1" Margin="0,10,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="TabLoading" Grid.Column="0" Content="Loading" Style="{StaticResource PrimaryButton}" Click="OnTabClick"/>
+                <Button x:Name="TabInit" Grid.Column="2" Content="Initialization" Style="{StaticResource SlateButton}" Click="OnTabClick"/>
+                <Button x:Name="TabTiming" Grid.Column="4" Content="Timing" Style="{StaticResource SlateButton}" Click="OnTabClick"/>
+            </Grid>
+
+            <!-- Pages -->
+            <Border Grid.Row="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+                <Grid>
+                    <!-- Loading Page -->
+                    <StackPanel x:Name="PageLoading" Visibility="Visible">
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Injection method" VerticalAlignment="Center" FontSize="12"/>
+                            <ComboBox x:Name="MethodBox" Grid.Column="1" Style="{StaticResource SlateCombo}" SelectionChanged="OnModeChanged">
+                                <ComboBoxItem Content="Native load"/>
+                                <ComboBoxItem Content="Manual map"/>
+                            </ComboBox>
+                        </Grid>
+
+                        <CheckBox x:Name="ApcCheck" Content="Use an existing thread (APC)" Style="{StaticResource SlateCheck}" Checked="OnApcChanged" Unchecked="OnApcChanged"/>
+
+                        <Grid Margin="0,4,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="APC thread ID (0 = auto)" VerticalAlignment="Center" FontSize="12"/>
+                            <TextBox x:Name="ThreadBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <TextBlock Text="APC requires a target thread entering an alertable wait." Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,6"/>
+
+                        <CheckBox x:Name="DebugCheck" Content="Enable debug privilege (SeDebugPrivilege)" Style="{StaticResource SlateCheck}"/>
+
+                        <TextBlock Text="STEALTH &amp; MANUAL MAP" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold" Margin="0,8,0,3"/>
+                        <CheckBox x:Name="UnlinkCheck" Content="Unlink module from PEB (Native load)" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="EraseHeadersCheck" Content="Erase PE headers after load" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="SkipTlsCheck" Content="Skip TLS callbacks" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="SkipExceptionsCheck" Content="Skip x64 exception registration" Style="{StaticResource SlateCheck}"/>
+                        <TextBlock Text="Imports are always resolved. Static TLS data requires Native load." Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+
+                    <!-- Initialization Page -->
+                    <StackPanel x:Name="PageInit" Visibility="Collapsed">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Program arguments" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="ProgramArgsBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Initialization export" VerticalAlignment="Center" FontSize="12.5"/>
+                            <ComboBox x:Name="InitExportBox" Grid.Column="1" Style="{StaticResource SlateCombo}" IsEditable="True"/>
+                        </Grid>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Argument (UTF-16)" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="InitArgBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12" LineHeight="18"
+                                   Text="The export is optional. Its native signature must accept one pointer to UTF-16 text and return a pointer-sized integer (on x86, use stdcall). Program arguments apply to Launch mode."/>
+                    </StackPanel>
+
+                    <!-- Timing Page -->
+                    <StackPanel x:Name="PageTiming" Visibility="Collapsed">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Injection delay (ms)" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="DelayBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Between DLLs (ms)" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="IntervalBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Native call timeout (ms)" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="TimeoutBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Skip first matches" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="SkipBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Wait timeout (seconds)" VerticalAlignment="Center" FontSize="12.5"/>
+                            <TextBox x:Name="WaitBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                        </Grid>
+                        <CheckBox x:Name="WatchCheck" Content="Keep watching for new processes (Wait mode)" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="CloseCheck" Content="Close after successful injection" Style="{StaticResource SlateCheck}"/>
+                        <TextBlock Text="Kernel methods and VAD concealment are unavailable in this user-mode edition."
+                                   Foreground="{StaticResource MutedBrush}" FontSize="11.5" Margin="0,10,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Bottom Buttons -->
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Cancel" Style="{StaticResource SlateButton}" Width="78" Margin="0,0,6,0" Click="OnCancelClick"/>
+                <Button Content="Apply" Style="{StaticResource PrimaryButton}" Width="78" IsDefault="True" Click="OnApplyClick"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

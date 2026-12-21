@@ -1,0 +1,194 @@
+<Window x:Class="Slate.InjectorApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Carbon Injector"
+        Width="380" Height="470" MinWidth="350" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <ResourceDictionary Source="Theme.xaml"/>
+    </Window.Resources>
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="42" ResizeBorderThickness="6" CornerRadius="10" GlassFrameThickness="0"/>
+    </WindowChrome.WindowChrome>
+
+    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="10" Background="{StaticResource BgBrush}">
+        <Grid Margin="14,10,14,12">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="1.05*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="0.95*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Custom Title Bar -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Carbon Injector" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="4" Padding="5,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="x86 / x64" FontSize="9.5" Foreground="{StaticResource MutedBrush}"/>
+                    </Border>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button x:Name="MinimizeButton" Content="─" Style="{StaticResource CaptionButton}" Click="OnMinimizeClick"/>
+                    <Button x:Name="CloseButton" Content="✕" Style="{StaticResource CaptionButton}" Click="OnCloseClick" Margin="2,0,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Target Card -->
+            <Border Grid.Row="1" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,8,0,8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="28"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="78"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="6"/>
+                        <ColumnDefinition Width="28"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="5" Text="TARGET"
+                               FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+
+                    <ComboBox x:Name="TargetModeBox" Grid.Row="1" Grid.Column="0" Style="{StaticResource SlateCombo}" SelectionChanged="OnTargetModeChanged">
+                        <ComboBoxItem Content="Process"/>
+                        <ComboBoxItem Content="Launch"/>
+                        <ComboBoxItem Content="Wait"/>
+                    </ComboBox>
+
+                    <Grid Grid.Row="1" Grid.Column="2">
+                        <ComboBox x:Name="ProcessBox" Style="{StaticResource SlateCombo}" IsEditable="False"
+                                  SelectionChanged="OnProcessSelectionChanged">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding ProcessName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Meta}" Foreground="{StaticResource MutedBrush}" FontSize="11"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBox x:Name="ExecutableBox" Style="{StaticResource SlateTextBox}" Visibility="Collapsed"/>
+                        <TextBox x:Name="WaitNameBox" Style="{StaticResource SlateTextBox}" Visibility="Collapsed"/>
+                    </Grid>
+
+                    <Button x:Name="ActionBrowseButton" Grid.Row="1" Grid.Column="4" Content="↻"
+                            Style="{StaticResource SlateButton}" Padding="0" Width="28" Height="28" Click="OnRefreshOrBrowseClick"/>
+                </Grid>
+            </Border>
+
+            <!-- Libraries Card -->
+            <Border Grid.Row="2" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8"
+                    AllowDrop="True" DragEnter="OnLibrariesDragEnter" Drop="OnLibrariesDrop">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="LIBRARIES" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                        <Button x:Name="AddButton" Grid.Column="1" Content="Add…" Style="{StaticResource SlateButton}" Width="62" Height="24" Padding="0" FontSize="11.5" Click="OnAddClick"/>
+                        <Button x:Name="RemoveButton" Grid.Column="3" Content="Remove" Style="{StaticResource SlateButton}" Width="62" Height="24" Padding="0" FontSize="11.5" Click="OnRemoveClick"/>
+                    </Grid>
+
+                    <ListView x:Name="LibrariesList" Grid.Row="1" Background="{StaticResource SurfaceBrush}"
+                              Foreground="{StaticResource InkBrush}" BorderBrush="{StaticResource BorderBrush}"
+                              BorderThickness="1" SelectionMode="Extended" Padding="0"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" SizeChanged="OnLibrariesSizeChanged">
+                        <ListView.Resources>
+                            <Style TargetType="GridViewColumnHeader">
+                                <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+                                <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+                                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                <Setter Property="Padding" Value="6,4"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="FontSize" Value="10.5"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Style>
+                        </ListView.Resources>
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="DLL" Width="105" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Arch" Width="42" DisplayMemberBinding="{Binding Architecture}"/>
+                                <GridViewColumn x:Name="PathColumn" Header="Path" Width="175" DisplayMemberBinding="{Binding Path}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Summary & Settings Bar -->
+            <Grid Grid.Row="3" Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Height="28" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                        BorderThickness="1" CornerRadius="6" Padding="8,0">
+                    <TextBlock x:Name="SummaryText" Text="Native load  ·  New remote thread"
+                               FontSize="11.5" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </Border>
+                <Button x:Name="SettingsButton" Grid.Column="2" Content="Settings" Style="{StaticResource SlateButton}"
+                        Width="78" Height="28" Click="OnSettingsClick"/>
+            </Grid>
+
+            <!-- Log Card -->
+            <Border Grid.Row="4" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,0,10">
+                <TextBox x:Name="LogBox" Background="Transparent" Foreground="{StaticResource InkBrush}"
+                         BorderThickness="0" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                         FontFamily="Consolas" FontSize="11" AcceptsReturn="True">
+                    <TextBox.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Copy log" Click="OnCopyLogClick"/>
+                            <MenuItem Header="Clear log" Click="OnClearLogClick"/>
+                        </ContextMenu>
+                    </TextBox.ContextMenu>
+                </TextBox>
+            </Border>
+
+            <!-- Bottom Action Bar -->
+            <Grid Grid.Row="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="6"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="StatusText" Text="Ready" Foreground="{StaticResource MutedBrush}"
+                           FontSize="11.5" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Button x:Name="StopButton" Grid.Column="1" Content="Stop" Style="{StaticResource SlateButton}"
+                        Width="70" Height="28" IsEnabled="False" Click="OnStopClick"/>
+                <Button x:Name="InjectButton" Grid.Column="3" Content="Inject" Style="{StaticResource PrimaryButton}"
+                        Width="78" Height="28" Click="OnInjectClick"/>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
