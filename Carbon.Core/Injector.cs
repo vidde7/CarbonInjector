@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Reflection.PortableExecutable;
 
-namespace Slate.Core;
+namespace Carbon.Core;
 
 public static class Injector
 {

@@ -1,6 +1,0 @@
-<Solution>
-  <Project Path="Slate.Core/Slate.Core.csproj" />
-  <Project Path="Slate.Injector/Slate.Injector.csproj" />
-  <Project Path="Slate.Verify/Slate.Verify.csproj" />
-  <Project Path="Slate.Worker/Slate.Worker.csproj" />
-</Solution>

@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.Reflection.PortableExecutable;
 using System.Text;
 
-namespace Slate.Core;
+namespace Carbon.Core;
 
 public sealed record DllInformation(string Path, string Architecture, bool Managed, string[] Exports);
 

@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace Slate.Core;
+namespace Carbon.Core;
 
 internal sealed record RemoteModule(string Name, string Path, ulong Base, uint Size);
 

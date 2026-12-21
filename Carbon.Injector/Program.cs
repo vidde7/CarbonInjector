@@ -2,9 +2,9 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows;
-using Slate.Core;
+using Carbon.Core;
 
-namespace Slate.InjectorApp;
+namespace Carbon.InjectorApp;
 
 internal static class Program
 {

@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
-  <ItemGroup><ProjectReference Include="..\Slate.Core\Slate.Core.csproj" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="..\Carbon.Core\Carbon.Core.csproj" /></ItemGroup>
 </Project>

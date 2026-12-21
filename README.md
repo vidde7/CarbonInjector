@@ -19,7 +19,7 @@ Once the DLL is ready, the injector still needs a thread inside the target proce
 
 - **New Thread (`CreateRemoteThread`)** — Spawns a fresh thread in the target. Works in most cases.
 - **Existing Thread APC (`--apc`)** — Queues an Asynchronous Procedure Call onto a thread that already exists in the target. The target thread only runs it when it enters an alertable wait state.
-  - Because a 64-bit process cannot directly queue a 32-bit APC routine in WoW64, `Carbon.Injector.exe` delegates x86 APC calls to a small 32-bit helper (`Helpers\Slate.Worker.exe`).
+  - Because a 64-bit process cannot directly queue a 32-bit APC routine in WoW64, `Carbon.Injector.exe` delegates x86 APC calls to a small 32-bit helper (`Helpers\Carbon.Worker.exe`).
 
 ## Building
 
@@ -33,7 +33,7 @@ Requires **Windows 10/11 (x64)** and the **[.NET 10 SDK](https://dotnet.microsof
 .\build.ps1 -Verify
 ```
 
-This produces `dist\Carbon.Injector.exe` and `dist\Helpers\Slate.Worker.exe`. Keep the `Helpers\` folder next to `Carbon.Injector.exe` if you plan to inject into 32-bit processes using APC.
+This produces `dist\Carbon.Injector.exe` and `dist\Helpers\Carbon.Worker.exe`. Keep the `Helpers\` folder next to `Carbon.Injector.exe` if you plan to inject into 32-bit processes using APC.
 
 ## Quick Start
 
@@ -56,10 +56,10 @@ Run `.\Carbon.Injector.exe --help` to see all available flags (`--apc`, `--threa
 
 ## Project Layout
 
-- `Slate.Core` — PE parser, Win32 interop, and the native / manual-map injection engine.
-- `Slate.Injector` — WPF user interface and CLI runner.
-- `Slate.Worker` — 32-bit helper used for x86 APC injection.
-- `Slate.Verify` — Automated test suite that builds tiny synthetic native DLLs and tests injection against local disposable processes.
+- `Carbon.Core` — PE parser, Win32 interop, and the native / manual-map injection engine.
+- `Carbon.Injector` — WPF user interface and CLI runner.
+- `Carbon.Worker` — 32-bit helper used for x86 APC injection.
+- `Carbon.Verify` — Automated test suite that builds tiny synthetic native DLLs and tests injection against local disposable processes.
 
 ## Limitations
 

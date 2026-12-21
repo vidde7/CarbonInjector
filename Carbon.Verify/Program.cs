@@ -2,9 +2,9 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.Json;
-using Slate.Core;
+using Carbon.Core;
 
-namespace Slate.Verify;
+namespace Carbon.Verify;
 
 internal static class Program
 {
@@ -24,7 +24,7 @@ internal static class Program
         string directory = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.GetFullPath("work/verification");
         string? x86 = args.Length > 1 ? Path.GetFullPath(args[1]) : null;
         string? ui = args.Length > 2 ? Path.GetFullPath(args[2]) : null;
-        if (args.Length > 3) Environment.SetEnvironmentVariable("SLATE_X86_HELPER", Path.GetFullPath(args[3]));
+        if (args.Length > 3) Environment.SetEnvironmentVariable("CARBON_X86_HELPER", Path.GetFullPath(args[3]));
         Directory.CreateDirectory(directory);
         string dll64 = ProbeBuilder.Create(directory, true), dll32 = ProbeBuilder.Create(directory, false);
         var records = new List<object>(); int failures = 0;
@@ -42,7 +42,7 @@ internal static class Program
         using (var host = StartHost(null, false))
         {
             int thread = ReadHost(host);
-            var init = new InjectionOptions { InitExport = "Initialize", InitArgument = "Slate verification" };
+            var init = new InjectionOptions { InitExport = "Initialize", InitArgument = "Carbon verification" };
             ulong nativeBase = 0;
             Test("Reject architecture mismatch before execution", () => Throws<InvalidOperationException>(() => Injector.Inject(host.Id, dll32, init), "mismatch"));
             Test("Native x64 load and export call", () => { var r = Injector.Inject(host.Id, dll64, init); nativeBase = r.ModuleBase; Require(r.InitResult == (ulong)host.Id, "Initializer did not return target PID."); });

@@ -1,6 +1,6 @@
-using Slate.Core;
+using Carbon.Core;
 
-namespace Slate.InjectorApp;
+namespace Carbon.InjectorApp;
 
 internal sealed record UiOptions
 {

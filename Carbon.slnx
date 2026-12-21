@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Carbon.Core/Carbon.Core.csproj" />
+  <Project Path="Carbon.Injector/Carbon.Injector.csproj" />
+  <Project Path="Carbon.Verify/Carbon.Verify.csproj" />
+  <Project Path="Carbon.Worker/Carbon.Worker.csproj" />
+</Solution>

@@ -1,8 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
-using Slate.Core;
+using Carbon.Core;
 
-namespace Slate.InjectorApp;
+namespace Carbon.InjectorApp;
 
 public partial class SettingsWindow : Window
 {
@@ -52,9 +52,9 @@ public partial class SettingsWindow : Window
         PageInit.Visibility = index == 1 ? Visibility.Visible : Visibility.Collapsed;
         PageTiming.Visibility = index == 2 ? Visibility.Visible : Visibility.Collapsed;
 
-        TabLoading.Style = (Style)FindResource(index == 0 ? "PrimaryButton" : "SlateButton");
-        TabInit.Style = (Style)FindResource(index == 1 ? "PrimaryButton" : "SlateButton");
-        TabTiming.Style = (Style)FindResource(index == 2 ? "PrimaryButton" : "SlateButton");
+        TabLoading.Style = (Style)FindResource(index == 0 ? "PrimaryButton" : "CarbonButton");
+        TabInit.Style = (Style)FindResource(index == 1 ? "PrimaryButton" : "CarbonButton");
+        TabTiming.Style = (Style)FindResource(index == 2 ? "PrimaryButton" : "CarbonButton");
     }
 
     private void OnModeChanged(object sender, SelectionChangedEventArgs e) => UpdateModeState();

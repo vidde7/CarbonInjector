@@ -22,7 +22,7 @@
     <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}"/>
     <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
 
-    <Style TargetType="Button" x:Key="SlateButton">
+    <Style TargetType="Button" x:Key="CarbonButton">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
@@ -54,7 +54,7 @@
         </Setter>
     </Style>
 
-    <Style TargetType="Button" x:Key="PrimaryButton" BasedOn="{StaticResource SlateButton}">
+    <Style TargetType="Button" x:Key="PrimaryButton" BasedOn="{StaticResource CarbonButton}">
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
         <Setter Property="Foreground" Value="#111111"/>
@@ -105,7 +105,7 @@
         </Setter>
     </Style>
 
-    <Style TargetType="TextBox" x:Key="SlateTextBox">
+    <Style TargetType="TextBox" x:Key="CarbonTextBox">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
@@ -137,7 +137,7 @@
         </Setter>
     </Style>
 
-    <Style TargetType="CheckBox" x:Key="SlateCheck">
+    <Style TargetType="CheckBox" x:Key="CarbonCheck">
         <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         <Setter Property="FontSize" Value="12"/>
         <Setter Property="Cursor" Value="Hand"/>
@@ -171,7 +171,7 @@
         </Setter>
     </Style>
 
-    <Style TargetType="ComboBox" x:Key="SlateCombo">
+    <Style TargetType="ComboBox" x:Key="CarbonCombo">
         <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
         <Setter Property="Foreground" Value="{StaticResource InkBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>

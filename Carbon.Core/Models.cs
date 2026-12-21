@@ -1,4 +1,4 @@
-namespace Slate.Core;
+namespace Carbon.Core;
 
 public enum InjectionMethod { NativeLoad, ManualMap }
 public sealed record InjectionOptions

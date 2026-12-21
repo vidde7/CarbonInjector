@@ -5,8 +5,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <SlateBuildRoot Condition="'$(SlateBuildRoot)' == ''">$(MSBuildThisFileDirectory)Build</SlateBuildRoot>
-    <BaseIntermediateOutputPath>$(SlateBuildRoot)\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
-    <BaseOutputPath>$(SlateBuildRoot)\bin\$(MSBuildProjectName)\</BaseOutputPath>
+    <CarbonBuildRoot Condition="'$(CarbonBuildRoot)' == ''">$(MSBuildThisFileDirectory)Build</CarbonBuildRoot>
+    <BaseIntermediateOutputPath>$(CarbonBuildRoot)\obj\$(MSBuildProjectName)\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(CarbonBuildRoot)\bin\$(MSBuildProjectName)\</BaseOutputPath>
   </PropertyGroup>
 </Project>

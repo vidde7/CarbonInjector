@@ -3,13 +3,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slate.Core", "Slate.Core\Slate.Core.csproj", "{0CEE7F9E-C41E-44BE-BE02-C8B14A7B09E0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Carbon.Core", "Carbon.Core\Carbon.Core.csproj", "{0CEE7F9E-C41E-44BE-BE02-C8B14A7B09E0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slate.Injector", "Slate.Injector\Slate.Injector.csproj", "{D33124DB-6802-4A8C-B3B2-AB62C0C583A2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Carbon.Injector", "Carbon.Injector\Carbon.Injector.csproj", "{D33124DB-6802-4A8C-B3B2-AB62C0C583A2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slate.Verify", "Slate.Verify\Slate.Verify.csproj", "{72786D5F-E0FA-43BF-83FF-3825280288B7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Carbon.Verify", "Carbon.Verify\Carbon.Verify.csproj", "{72786D5F-E0FA-43BF-83FF-3825280288B7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Slate.Worker", "Slate.Worker\Slate.Worker.csproj", "{424BDF17-D0AF-451B-A344-BA472979289C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Carbon.Worker", "Carbon.Worker\Carbon.Worker.csproj", "{424BDF17-D0AF-451B-A344-BA472979289C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

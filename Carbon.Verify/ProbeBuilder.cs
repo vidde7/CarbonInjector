@@ -1,7 +1,7 @@
 using System.Buffers.Binary;
 using System.Text;
 
-namespace Slate.Verify;
+namespace Carbon.Verify;
 
 internal static class ProbeBuilder
 {
@@ -47,7 +47,7 @@ internal static class ProbeBuilder
         const int ex = 0x600;
         U32(ex + 12, 0x2060); U32(ex + 16, 1); U32(ex + 20, 1); U32(ex + 24, 1);
         U32(ex + 28, 0x2040); U32(ex + 32, 0x2048); U32(ex + 36, 0x2050); U32(ex + 0x40, 0x1010); U32(ex + 0x48, 0x2080);
-        Text(ex + 0x60, is64 ? "SlateProbe.x64.dll" : "SlateProbe.x86.dll"); Text(ex + 0x80, "Initialize");
+        Text(ex + 0x60, is64 ? "CarbonProbe.x64.dll" : "CarbonProbe.x86.dll"); Text(ex + 0x80, "Initialize");
         const int im = 0x800;
         U32(im, 0x3040); U32(im + 12, 0x30A0); U32(im + 16, 0x3060);
         if (is64) { U64(im + 0x40, 0x3080); U64(im + 0x60, 0x3080); }
@@ -55,6 +55,6 @@ internal static class ProbeBuilder
         Text(im + 0x82, "GetCurrentProcessId"); Text(im + 0xA0, "kernel32.dll");
         U32(0xA00, 0x1000); U32(0xA04, 12); U16(0xA08, is64 ? (ushort)0 : (ushort)0x3012);
         Directory.CreateDirectory(directory);
-        string path = Path.Combine(directory, is64 ? "SlateProbe.x64.dll" : "SlateProbe.x86.dll"); File.WriteAllBytes(path, bytes); return path;
+        string path = Path.Combine(directory, is64 ? "CarbonProbe.x64.dll" : "CarbonProbe.x86.dll"); File.WriteAllBytes(path, bytes); return path;
     }
 }

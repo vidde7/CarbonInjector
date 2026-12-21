@@ -7,9 +7,9 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
-using Slate.Core;
+using Carbon.Core;
 
-namespace Slate.InjectorApp;
+namespace Carbon.InjectorApp;
 
 internal sealed record ProcessItem(int Pid, string ProcessName, string Architecture, bool HasWindow)
 {

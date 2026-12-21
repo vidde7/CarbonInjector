@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 
-namespace Slate.Core;
+namespace Carbon.Core;
 
 public sealed record HelperRequest(int ProcessId, string Library, InjectionOptions Options);
 public sealed record HelperResponse(InjectionResult? Result, string? Error, string? ErrorType);
@@ -10,9 +10,9 @@ internal static class HelperBridge
 {
     internal static InjectionResult Inject(int pid, string path, InjectionOptions options, Action<string> log)
     {
-        string helper = Environment.GetEnvironmentVariable("SLATE_X86_HELPER") ??
-            Path.Combine(AppContext.BaseDirectory, "Helpers", "Slate.Worker.exe");
-        if (!File.Exists(helper)) throw new FileNotFoundException("The x86 APC helper is missing. Keep the Helpers folder beside Slate.Injector.exe.", helper);
+        string helper = Environment.GetEnvironmentVariable("CARBON_X86_HELPER") ??
+            Path.Combine(AppContext.BaseDirectory, "Helpers", "Carbon.Worker.exe");
+        if (!File.Exists(helper)) throw new FileNotFoundException("The x86 APC helper is missing. Keep the Helpers folder beside Carbon.Injector.exe.", helper);
         var start = new ProcessStartInfo(helper) { UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true };
         using var worker = new Process { StartInfo = start };

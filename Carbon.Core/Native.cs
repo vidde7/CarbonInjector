@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace Slate.Core;
+namespace Carbon.Core;
 
 internal static class Native
 {

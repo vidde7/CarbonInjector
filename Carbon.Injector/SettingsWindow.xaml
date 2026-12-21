@@ -1,4 +1,4 @@
-<Window x:Class="Slate.InjectorApp.SettingsWindow"
+<Window x:Class="Carbon.InjectorApp.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Carbon Settings"
@@ -43,8 +43,8 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Button x:Name="TabLoading" Grid.Column="0" Content="Loading" Style="{StaticResource PrimaryButton}" Click="OnTabClick"/>
-                <Button x:Name="TabInit" Grid.Column="2" Content="Initialization" Style="{StaticResource SlateButton}" Click="OnTabClick"/>
-                <Button x:Name="TabTiming" Grid.Column="4" Content="Timing" Style="{StaticResource SlateButton}" Click="OnTabClick"/>
+                <Button x:Name="TabInit" Grid.Column="2" Content="Initialization" Style="{StaticResource CarbonButton}" Click="OnTabClick"/>
+                <Button x:Name="TabTiming" Grid.Column="4" Content="Timing" Style="{StaticResource CarbonButton}" Click="OnTabClick"/>
             </Grid>
 
             <!-- Pages -->
@@ -59,13 +59,13 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Injection method" VerticalAlignment="Center" FontSize="12"/>
-                            <ComboBox x:Name="MethodBox" Grid.Column="1" Style="{StaticResource SlateCombo}" SelectionChanged="OnModeChanged">
+                            <ComboBox x:Name="MethodBox" Grid.Column="1" Style="{StaticResource CarbonCombo}" SelectionChanged="OnModeChanged">
                                 <ComboBoxItem Content="Native load"/>
                                 <ComboBoxItem Content="Manual map"/>
                             </ComboBox>
                         </Grid>
 
-                        <CheckBox x:Name="ApcCheck" Content="Use an existing thread (APC)" Style="{StaticResource SlateCheck}" Checked="OnApcChanged" Unchecked="OnApcChanged"/>
+                        <CheckBox x:Name="ApcCheck" Content="Use an existing thread (APC)" Style="{StaticResource CarbonCheck}" Checked="OnApcChanged" Unchecked="OnApcChanged"/>
 
                         <Grid Margin="0,4,0,4">
                             <Grid.ColumnDefinitions>
@@ -73,17 +73,17 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="APC thread ID (0 = auto)" VerticalAlignment="Center" FontSize="12"/>
-                            <TextBox x:Name="ThreadBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="ThreadBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
                         <TextBlock Text="APC requires a target thread entering an alertable wait." Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="0,0,0,6"/>
 
-                        <CheckBox x:Name="DebugCheck" Content="Enable debug privilege (SeDebugPrivilege)" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="DebugCheck" Content="Enable debug privilege (SeDebugPrivilege)" Style="{StaticResource CarbonCheck}"/>
 
                         <TextBlock Text="STEALTH &amp; MANUAL MAP" Foreground="{StaticResource MutedBrush}" FontSize="10" FontWeight="SemiBold" Margin="0,8,0,3"/>
-                        <CheckBox x:Name="UnlinkCheck" Content="Unlink module from PEB (Native load)" Style="{StaticResource SlateCheck}"/>
-                        <CheckBox x:Name="EraseHeadersCheck" Content="Erase PE headers after load" Style="{StaticResource SlateCheck}"/>
-                        <CheckBox x:Name="SkipTlsCheck" Content="Skip TLS callbacks" Style="{StaticResource SlateCheck}"/>
-                        <CheckBox x:Name="SkipExceptionsCheck" Content="Skip x64 exception registration" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="UnlinkCheck" Content="Unlink module from PEB (Native load)" Style="{StaticResource CarbonCheck}"/>
+                        <CheckBox x:Name="EraseHeadersCheck" Content="Erase PE headers after load" Style="{StaticResource CarbonCheck}"/>
+                        <CheckBox x:Name="SkipTlsCheck" Content="Skip TLS callbacks" Style="{StaticResource CarbonCheck}"/>
+                        <CheckBox x:Name="SkipExceptionsCheck" Content="Skip x64 exception registration" Style="{StaticResource CarbonCheck}"/>
                         <TextBlock Text="Imports are always resolved. Static TLS data requires Native load." Foreground="{StaticResource MutedBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     </StackPanel>
 
@@ -95,7 +95,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Program arguments" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="ProgramArgsBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="ProgramArgsBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
 
                         <Grid Margin="0,0,0,10">
@@ -104,7 +104,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Initialization export" VerticalAlignment="Center" FontSize="12.5"/>
-                            <ComboBox x:Name="InitExportBox" Grid.Column="1" Style="{StaticResource SlateCombo}" IsEditable="True"/>
+                            <ComboBox x:Name="InitExportBox" Grid.Column="1" Style="{StaticResource CarbonCombo}" IsEditable="True"/>
                         </Grid>
 
                         <Grid Margin="0,0,0,14">
@@ -113,7 +113,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Argument (UTF-16)" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="InitArgBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="InitArgBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
 
                         <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="12" LineHeight="18"
@@ -128,7 +128,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Injection delay (ms)" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="DelayBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="DelayBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
@@ -136,7 +136,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Between DLLs (ms)" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="IntervalBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="IntervalBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
@@ -144,7 +144,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Native call timeout (ms)" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="TimeoutBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="TimeoutBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
                         <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
@@ -152,7 +152,7 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Skip first matches" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="SkipBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="SkipBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
@@ -160,10 +160,10 @@
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Text="Wait timeout (seconds)" VerticalAlignment="Center" FontSize="12.5"/>
-                            <TextBox x:Name="WaitBox" Grid.Column="1" Style="{StaticResource SlateTextBox}"/>
+                            <TextBox x:Name="WaitBox" Grid.Column="1" Style="{StaticResource CarbonTextBox}"/>
                         </Grid>
-                        <CheckBox x:Name="WatchCheck" Content="Keep watching for new processes (Wait mode)" Style="{StaticResource SlateCheck}"/>
-                        <CheckBox x:Name="CloseCheck" Content="Close after successful injection" Style="{StaticResource SlateCheck}"/>
+                        <CheckBox x:Name="WatchCheck" Content="Keep watching for new processes (Wait mode)" Style="{StaticResource CarbonCheck}"/>
+                        <CheckBox x:Name="CloseCheck" Content="Close after successful injection" Style="{StaticResource CarbonCheck}"/>
                         <TextBlock Text="Kernel methods and VAD concealment are unavailable in this user-mode edition."
                                    Foreground="{StaticResource MutedBrush}" FontSize="11.5" Margin="0,10,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -172,7 +172,7 @@
 
             <!-- Bottom Buttons -->
             <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="Cancel" Style="{StaticResource SlateButton}" Width="78" Margin="0,0,6,0" Click="OnCancelClick"/>
+                <Button Content="Cancel" Style="{StaticResource CarbonButton}" Width="78" Margin="0,0,6,0" Click="OnCancelClick"/>
                 <Button Content="Apply" Style="{StaticResource PrimaryButton}" Width="78" IsDefault="True" Click="OnApplyClick"/>
             </StackPanel>
         </Grid>
