@@ -1,84 +1,68 @@
 # Carbon Injector
 
-A lightweight, dark-themed Windows DLL injector written in C# (.NET 10 / WPF) with an x64 UI/CLI (`Carbon.Injector.exe`) and an x86 APC helper (`Helpers/Slate.Worker.exe`). There is no C/C++ codebase or kernel driver.
+A minimal Windows DLL injector written in C# (.NET 10 / WPF). It lets you load native x86 or x64 DLLs into running Windows processes from a desktop UI or the command line.
 
-## Features
+## How It Works (The Basics)
 
-- **Injection methods**
-  - **Native load** — Calls the Windows loader in the target process.
-  - **Manual map** — Maps PE sections, applies x86/x64 relocations, resolves normal and delay imports, sets section protections, runs supported TLS callbacks, registers x64 unwind info, and calls `DllMain` (`DLL_PROCESS_ATTACH`).
-- **x86 & x64 support** — Single x64 interface handles both x86 and x64 native DLLs; the bundled x86 worker handles APC calls into 32-bit processes.
-- **Target modes** — Attach to a running process (list or PID), launch an executable, or wait for a process name (with skip count, timeout, and continuous watch).
-- **Execution options** — Create remote thread or queue user APC on an existing thread (`--apc`, optional `--thread TID`), optional `SeDebugPrivilege` elevation, configurable delays/timeouts, and optional post-load initialization export (`uintptr_t WINAPI Initialize(const wchar_t* argument)`).
-- **Manual-map flags** — Skip TLS callbacks, skip x64 exception registration, unlink module from PEB loader lists, or erase PE headers.
+Normally, Windows loads a DLL when a program asks for it. A DLL injector forces another running process to load your DLL instead. Carbon Injector supports two ways to do this:
 
-## Project Structure
+1. **Native Load (`LoadLibrary`)** — Tells the target process to call the standard Windows `LoadLibraryW` API.
+   - **Pros:** Simple, reliable, and Windows handles everything (imports, relocations, TLS, loader lists).
+   - **Cons:** The DLL shows up in the process's normal module list (`PEB`).
+2. **Manual Map** — Reads the DLL from disk, allocates memory inside the target process, copies the PE sections manually, fixes relocations and imports, sets memory protections, and calls `DllMain` directly.
+   - **Pros:** Bypasses `LoadLibrary` so Windows doesn't register the DLL in its loader list.
+   - **Cons:** Doesn't replicate every OS loader feature (for example, static TLS or SxS activation).
 
-- `Slate.Core` — PE parser, native Win32 interop, remote process memory/execution, native & manual-map injection engine.
-- `Slate.Injector` — WPF desktop UI and CLI entry point (`Carbon.Injector.exe`).
-- `Slate.Worker` — Minimal x86 helper executable (`Helpers/Slate.Worker.exe`) for 32-bit APC injection.
-- `Slate.Verify` — Local integration test runner and synthetic native PE probe generator.
+### Execution Methods
 
-## Requirements
+Once the DLL is ready, the injector still needs a thread inside the target process to run the loader or `DllMain`:
 
-- Windows 10/11 (x64)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (for building from source)
+- **New Thread (`CreateRemoteThread`)** — Spawns a fresh thread in the target. Works in most cases.
+- **Existing Thread APC (`--apc`)** — Queues an Asynchronous Procedure Call onto a thread that already exists in the target. The target thread only runs it when it enters an alertable wait state.
+  - Because a 64-bit process cannot directly queue a 32-bit APC routine in WoW64, `Carbon.Injector.exe` delegates x86 APC calls to a small 32-bit helper (`Helpers\Slate.Worker.exe`).
 
 ## Building
 
-From the repository root:
+Requires **Windows 10/11 (x64)** and the **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)**.
 
 ```powershell
-# Standard build
-dotnet build Slate.slnx -c Release
-
-# Publish self-contained binaries to .\dist\
+# Publish standalone executables to .\dist\
 .\build.ps1
 
-# Publish and run the local integration test suite
+# Publish and run the built-in 18-check verification suite
 .\build.ps1 -Verify
 ```
 
-`.\build.ps1` outputs `dist\Carbon.Injector.exe` and `dist\Helpers\Slate.Worker.exe`. Keep the `Helpers\` directory next to `Carbon.Injector.exe` when injecting into 32-bit processes via APC.
+This produces `dist\Carbon.Injector.exe` and `dist\Helpers\Slate.Worker.exe`. Keep the `Helpers\` folder next to `Carbon.Injector.exe` if you plan to inject into 32-bit processes using APC.
 
-## Usage
+## Quick Start
 
-### GUI
+### Using the GUI
+1. Run `dist\Carbon.Injector.exe` (run as Administrator if the target process is elevated).
+2. Pick a target mode: **Process** (attach by list/PID), **Launch** (start an `.exe` and inject), or **Wait** (wait for a process name to appear).
+3. Drag and drop your native `.dll` (x86 for 32-bit targets, x64 for 64-bit targets; managed .NET DLLs are rejected).
+4. Open **Settings** if you want to switch between Native Load and Manual Map, set an `Initialize` export, or enable PEB unlinking / header erasing, then click **Inject**.
 
-Run `dist\Carbon.Injector.exe`:
-1. Select **Process**, **Launch**, or **Wait** as the target mode.
-2. Add or drag-and-drop native x86/x64 DLLs (must match the target process architecture; managed .NET assemblies are rejected).
-3. Configure injection method, initialization export, and timing in **Settings**, then click **Inject**.
-
-Run elevated as Administrator if the target process requires higher privileges.
-
-### CLI
-
-`Carbon.Injector.exe` also supports headless CLI execution (returns JSON on stdout, logs on stderr, exit code `1` on error):
-
+### Using the CLI
 ```powershell
-.\Carbon.Injector.exe --pid 1234 --dll "C:\Path\To\Payload.dll" --method native
-.\Carbon.Injector.exe --pid 1234 --dll "C:\Path\To\Payload.dll" --method manual --init Initialize --arg "hello"
+# Standard LoadLibrary injection
+.\Carbon.Injector.exe --pid 1234 --dll "C:\Path\To\MyMod.dll"
+
+# Manual map with an optional init export: uintptr_t WINAPI Initialize(const wchar_t* arg)
+.\Carbon.Injector.exe --pid 1234 --dll "C:\Path\To\MyMod.dll" --method manual --init Initialize --arg "hello"
 ```
 
-Options:
-- `--pid PID` — Target process ID (required)
-- `--dll PATH` — Path to native DLL (required)
-- `--method native|manual` — Injection method (default: `native`)
-- `--init EXPORT` — Optional initialization export name or `#ordinal`
-- `--arg TEXT` — UTF-16 string argument passed to the initialization export
-- `--apc` — Queue user APC on an existing alertable thread instead of creating a thread
-- `--thread TID` — Specific thread ID for APC (`0` = first accessible thread)
-- `--timeout MS` — Execution timeout in milliseconds (`500`–`120000`, default: `15000`)
-- `--unlink` — Unlink module from PEB loader lists
-- `--erase-headers` — Erase PE headers after mapping
-- `--skip-tls` — Skip TLS callbacks during manual mapping
-- `--skip-exceptions` — Skip x64 unwind/exception table registration during manual mapping
-- `--debug` — Request `SeDebugPrivilege` on the current process token
-- `--help` — Print CLI usage
+Run `.\Carbon.Injector.exe --help` to see all available flags (`--apc`, `--thread`, `--timeout`, `--unlink`, `--erase-headers`, `--skip-tls`, `--skip-exceptions`, `--debug`).
 
-## Compatibility & Limitations
+## Project Layout
 
-- User-mode only; does not include a kernel driver or anti-cheat bypass.
-- Manual mapping does not allocate Windows static TLS data or replicate full SxS/CFG loader registration; DLLs relying on static TLS must use `native`.
-- Manually mapped modules remain in target memory until the target exits.
+- `Slate.Core` — PE parser, Win32 interop, and the native / manual-map injection engine.
+- `Slate.Injector` — WPF user interface and CLI runner.
+- `Slate.Worker` — 32-bit helper used for x86 APC injection.
+- `Slate.Verify` — Automated test suite that builds tiny synthetic native DLLs and tests injection against local disposable processes.
+
+## Limitations
+
+- User-mode only (no kernel driver or anti-cheat bypass).
+- DLLs that depend on static TLS (`__declspec(thread)`) should use **Native Load**, as manual mapping does not allocate static TLS slots.
+- Manually mapped DLLs stay in memory until the target process exits.
